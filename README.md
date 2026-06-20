@@ -235,4 +235,3 @@ Each tab has a **Refresh** button to re-run the query live.
 | Triggers | `trg_max_loans`, `trg_return_processing`, `trg_create_fine` |
 | Supertype/subtype hierarchies | Person → Member / Staff / Donor; Membership → AdultMembership / ChildMembership; Format → PhysicalCopy / DigitalCopy; Fine → LateReturnFee / DamageFee / LostFee |
 | ≥ 15 entities | 28 tables in the schema |
-
