@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" spacing="22" styleClass="content-root">
+    <VBox spacing="4">
+        <Label text="Admin Dashboard" styleClass="section-title"/>
+        <Label text="System overview and full record-management access" styleClass="muted-label"/>
+    </VBox>
+
+    <Label text="Live dashboard statistics will appear here when aggregate queries are connected." styleClass="muted-label"/>
+
+    <VBox spacing="12" styleClass="panel">
+        <Label text="Recent Activity" styleClass="panel-title"/>
+        <Label text="Book borrowed by John Smith today"/>
+        <Label text="Donation recorded for Westville branch yesterday"/>
+        <Label text="Copy C001 returned today"/>
+    </VBox>
+
+    <VBox spacing="12" styleClass="panel">
+        <Label text="Admin Scope" styleClass="panel-title"/>
+        <Label text="Admins can manage people, resources, borrowing, donations, branches, and generic database tables."/>
+        <Label text="Add, delete, and modify actions open placeholder forms until SQL is integrated."/>
+    </VBox>
+</VBox>

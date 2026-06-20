@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.comp306.project.controller.BranchController"
+      spacing="20"
+      styleClass="content-root">
+
+    <HBox spacing="18" alignment="CENTER_LEFT">
+        <Label text="Branches" styleClass="section-title"/>
+        <TextField promptText="Search branch..." styleClass="search-field"/>
+        <Button text="Search" styleClass="secondary-btn"/>
+    </HBox>
+
+    <HBox spacing="16">
+        <VBox spacing="12" styleClass="panel" HBox.hgrow="ALWAYS">
+            <Label text="Branch List" styleClass="panel-title"/>
+
+            <TableView fx:id="branchTable" prefHeight="430" styleClass="data-table">
+                <columns>
+                    <TableColumn fx:id="branchIdColumn" text="Branch ID" prefWidth="120"/>
+                    <TableColumn fx:id="headStaffIdColumn" text="Head Staff ID" prefWidth="130"/>
+                    <TableColumn fx:id="addressColumn" text="Address" prefWidth="260"/>
+                    <TableColumn fx:id="emailColumn" text="Email" prefWidth="180"/>
+                    <TableColumn fx:id="contactColumn" text="Contact" prefWidth="160"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox spacing="12" styleClass="panel" HBox.hgrow="ALWAYS">
+            <Label text="Selected Branch Details" styleClass="panel-title"/>
+
+            <Label text="Staff Assigned"/>
+
+            <TableView fx:id="staffTable" prefHeight="170" styleClass="data-table">
+                <columns>
+                    <TableColumn fx:id="staffIdColumn" text="Staff ID" prefWidth="120"/>
+                    <TableColumn fx:id="staffNameColumn" text="Name" prefWidth="180"/>
+                    <TableColumn fx:id="staffRoleColumn" text="Role" prefWidth="140"/>
+                </columns>
+            </TableView>
+
+            <Label text="Copies Available"/>
+
+            <TableView fx:id="copiesTable" prefHeight="170" styleClass="data-table">
+                <columns>
+                    <TableColumn fx:id="copyIdColumn" text="Format ID" prefWidth="120"/>
+                    <TableColumn fx:id="resourceColumn" text="Resource" prefWidth="220"/>
+                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="12">
+        <Button text="Add Branch" onAction="#addBranch" styleClass="primary-btn"/>
+        <Button text="Modify" onAction="#modifyBranch" styleClass="secondary-btn"/>
+        <Button text="Assign Staff" onAction="#assignStaff" styleClass="secondary-btn"/>
+        <Button text="Delete" onAction="#deleteBranch" styleClass="danger-btn"/>
+    </HBox>
+</VBox>

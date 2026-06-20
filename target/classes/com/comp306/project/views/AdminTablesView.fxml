@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.comp306.project.controller.AdminTablesController" spacing="20" styleClass="content-root">
+    <VBox spacing="4">
+        <Label text="Admin - All Tables" styleClass="section-title"/>
+        <Label text="Every table from databse is listed here. Current buttons are UI placeholders." styleClass="muted-label"/>
+    </VBox>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Table"/>
+        <ComboBox fx:id="tableSelector" onAction="#rebuildPlaceholderColumns" prefWidth="260"/>
+        <Button text="Add Record" onAction="#addRecord" styleClass="primary-btn"/>
+        <Button text="Modify Record" onAction="#modifyRecord" styleClass="secondary-btn"/>
+        <Button text="Delete Record" onAction="#deleteRecord" styleClass="danger-btn"/>
+    </HBox>
+
+    <TableView fx:id="tableView" prefHeight="480" styleClass="data-table"/>
+
+ 
+</VBox>

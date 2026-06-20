@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.comp306.project.controller.UserDashboardController">
+    <left>
+        <VBox spacing="14" styleClass="sidebar">
+            <Label text="Member Portal" styleClass="logo"/>
+            <Button text="Books"        onAction="#openAvailableBooks" styleClass="nav-btn"/>
+            <Button text="Borrowed"     onAction="#openBorrowedBooks"  styleClass="nav-btn"/>
+            <Button text="Loan History" onAction="#openLoanHistory"    styleClass="nav-btn"/>
+            <Button text="Fines"        onAction="#openFines"          styleClass="nav-btn"/>
+            <Button text="Payments"     onAction="#openPayments"       styleClass="nav-btn"/>
+            <Button text="Profile"      onAction="#openProfile"        styleClass="nav-btn"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label fx:id="memberLabel" text="MemberID:" styleClass="sidebar-note"/>
+            <Button text="Logout" onAction="#logout" styleClass="nav-btn"/>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentArea" styleClass="main-content"/>
+    </center>
+</BorderPane>

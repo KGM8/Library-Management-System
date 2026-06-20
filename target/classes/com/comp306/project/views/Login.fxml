@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane styleClass="login-root" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="com.comp306.project.controller.LoginController" onKeyPressed="#handleHotkey">
+    <VBox alignment="CENTER" spacing="18" styleClass="login-panel">
+        <padding>
+            <Insets bottom="34" left="42" right="42" top="34" />
+        </padding>
+
+        <Label styleClass="login-title" text="Library Management System" />
+        <Label styleClass="muted-label" text="Sign in as admin or member" />
+        <HBox alignment="CENTER" spacing="18">
+            <RadioButton fx:id="adminRole" onAction="#updateLoginLabel" selected="true" text="Admin" textFill="WHITE">
+            <toggleGroup>
+               <ToggleGroup fx:id="roleGroup" />
+            </toggleGroup></RadioButton>
+            <RadioButton onAction="#updateLoginLabel" text="Member" textFill="WHITE" toggleGroup="$roleGroup" />
+        </HBox>
+
+        <VBox maxWidth="Infinity" spacing="8">
+            <Label fx:id="loginIdLabel" text="Admin / Staff ID" />
+            <TextField fx:id="loginIdField" promptText="e.g. 1" />
+        </VBox>
+
+        <VBox maxWidth="Infinity" spacing="8">
+            <Label text="Password" />
+            <PasswordField fx:id="passwordField" promptText="Password" />
+        </VBox>
+
+        <Button defaultButton="true" maxWidth="Infinity" onAction="#login" styleClass="primary-btn" text="Login" />
+        <Label fx:id="statusLabel" styleClass="muted-label" text="" wrapText="true" />
+
+        <fx:define>
+            <ToggleGroup fx:id="roleGroup" />
+        </fx:define>
+    </VBox>
+</StackPane>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="20" styleClass="content-root" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="com.comp306.project.controller.MemberController">
+
+    <HBox alignment="CENTER_LEFT" spacing="18">
+        <Label styleClass="section-title" text="People" />
+        <TextField fx:id="memberSearchField" promptText="Search by ID, name, or email..." styleClass="search-field" />
+        <Button onAction="#searchPeople" styleClass="secondary-btn" text="Search" />
+
+        <Button onAction="#refreshPeople" styleClass="secondary-btn" text="Refresh" />
+    </HBox>
+
+    <Label styleClass="muted-label" text="People are loaded live from member, staff, and person tables." />
+
+    <TableView fx:id="memberTable" prefHeight="400" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="idColumn" prefWidth="120" text="ID" />
+            <TableColumn fx:id="nameColumn" prefWidth="240" text="Name" />
+            <TableColumn fx:id="roleColumn" prefWidth="160" text="Role" />
+            <TableColumn fx:id="emailColumn" prefWidth="240" text="Email" />
+            <TableColumn fx:id="phoneColumn" prefWidth="160" text="Phone" />
+        </columns>
+    </TableView>
+
+
+</VBox>

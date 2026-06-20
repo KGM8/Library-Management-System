@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.comp306.project.controller.UserTablesController" spacing="16" styleClass="content-root">
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="My Personal Information" styleClass="section-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Refresh" onAction="#refreshPortal" styleClass="secondary-btn"/>
+    </HBox>
+
+    <Label fx:id="portalStatusLabel" text="" styleClass="status-label" wrapText="true"/>
+
+    <GridPane hgap="12" vgap="10" styleClass="profile-grid">
+        <padding>
+            <Insets top="4" right="0" bottom="0" left="0"/>
+        </padding>
+        <columnConstraints>
+            <ColumnConstraints percentWidth="17"/>
+            <ColumnConstraints percentWidth="33"/>
+            <ColumnConstraints percentWidth="17"/>
+            <ColumnConstraints percentWidth="33"/>
+        </columnConstraints>
+
+        <Label text="MemberID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="memberIdField" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Account Status" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <TextField fx:id="accountStatusField" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+        <Label text="ID Number" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="idNumberField" editable="false" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Full Name" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <TextField fx:id="fullNameField" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+        <Label text="Email" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="emailField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Phone" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        <TextField fx:id="phoneField" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+        <Label text="Date of Birth" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="dobField" promptText="YYYY-MM-DD" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Home Address" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+        <TextField fx:id="addressField" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+        <Label text="Membership Tier" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="membershipTierField" editable="false" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label text="Membership Status" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+        <TextField fx:id="membershipStatusField" editable="false" GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+
+        <Label text="Expiry Date" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="membershipExpiryField" editable="false" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Save Personal Information" onAction="#savePersonalInfo" styleClass="primary-btn"/>
+    </HBox>
+
+    <GridPane hgap="12" vgap="10" styleClass="profile-grid">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="17"/>
+            <ColumnConstraints percentWidth="33"/>
+            <ColumnConstraints percentWidth="17"/>
+            <ColumnConstraints percentWidth="33"/>
+        </columnConstraints>
+
+        <Label text="Current Password" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <PasswordField fx:id="currentPasswordField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="New Password" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <PasswordField fx:id="newPasswordField" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+        <Label text="Confirm Password" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <PasswordField fx:id="confirmPasswordField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Change Password" onAction="#changePassword" styleClass="secondary-btn"/>
+    </HBox>
+</VBox>

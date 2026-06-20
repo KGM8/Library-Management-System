@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.comp306.project.controller.ReportsController"
+      spacing="12" styleClass="content-root">
+
+    <VBox spacing="4">
+        <Label text="Reports" styleClass="section-title"/>
+        <Label text="Complex analytical views across multiple database tables" styleClass="muted-label"/>
+    </VBox>
+
+    <TabPane VBox.vgrow="ALWAYS">
+
+        <Tab text="Member Borrowing Summary" closable="false">
+            <VBox spacing="10" styleClass="content-root">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Members ranked by total loans (member, person, loan, membership)" styleClass="muted-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Refresh" onAction="#refreshReport1" styleClass="secondary-btn"/>
+                </HBox>
+                <TableView fx:id="report1Table" prefHeight="530" styleClass="data-table">
+                    <columns>
+                        <TableColumn fx:id="r1MemberIdCol"  text="MemberID"       prefWidth="90"/>
+                        <TableColumn fx:id="r1NameCol"      text="Full Name"       prefWidth="180"/>
+                        <TableColumn fx:id="r1TierCol"      text="Membership Tier" prefWidth="130"/>
+                        <TableColumn fx:id="r1StatusCol"    text="Account Status"  prefWidth="120"/>
+                        <TableColumn fx:id="r1TotalCol"     text="Total Loans"     prefWidth="100"/>
+                        <TableColumn fx:id="r1ActiveCol"    text="Active"          prefWidth="80"/>
+                        <TableColumn fx:id="r1OverdueCol"   text="Overdue"         prefWidth="80"/>
+                        <TableColumn fx:id="r1ReturnedCol"  text="Returned"        prefWidth="90"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <Tab text="Overdue Loans &amp; Fines" closable="false">
+            <VBox spacing="10" styleClass="content-root">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Active/overdue loans with fine details (loan, member, person, format, book, returnrecord, fine)" styleClass="muted-label" wrapText="true"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Refresh" onAction="#refreshReport2" styleClass="secondary-btn"/>
+                </HBox>
+                <TableView fx:id="report2Table" prefHeight="530" styleClass="data-table">
+                    <columns>
+                        <TableColumn fx:id="r2LoanIdCol"    text="LoanID"       prefWidth="70"/>
+                        <TableColumn fx:id="r2MemberCol"    text="Member"        prefWidth="160"/>
+                        <TableColumn fx:id="r2TitleCol"     text="Book Title"    prefWidth="200"/>
+                        <TableColumn fx:id="r2IssuedCol"    text="Issue Date"    prefWidth="100"/>
+                        <TableColumn fx:id="r2DueCol"       text="Due Date"      prefWidth="100"/>
+                        <TableColumn fx:id="r2StatusCol"    text="Status"        prefWidth="80"/>
+                        <TableColumn fx:id="r2DaysCol"      text="Days Overdue"  prefWidth="105"/>
+                        <TableColumn fx:id="r2FinesCol"     text="Fines (R)"     prefWidth="90"/>
+                        <TableColumn fx:id="r2FineTypesCol" text="Fine Types"    prefWidth="130"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <Tab text="Branch Inventory &amp; Activity" closable="false">
+            <VBox spacing="10" styleClass="content-root">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Per-branch copies, staff, and active loans (branch, format, librarian, loan)" styleClass="muted-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Refresh" onAction="#refreshReport3" styleClass="secondary-btn"/>
+                </HBox>
+                <TableView fx:id="report3Table" prefHeight="530" styleClass="data-table">
+                    <columns>
+                        <TableColumn fx:id="r3BranchIdCol"    text="BranchID"     prefWidth="80"/>
+                        <TableColumn fx:id="r3AddressCol"     text="Address"       prefWidth="210"/>
+                        <TableColumn fx:id="r3ContactCol"     text="Contact"       prefWidth="120"/>
+                        <TableColumn fx:id="r3TotalCopiesCol" text="Total Copies"  prefWidth="100"/>
+                        <TableColumn fx:id="r3AvailCol"       text="Available"     prefWidth="85"/>
+                        <TableColumn fx:id="r3BorrowedCol"    text="Borrowed"      prefWidth="85"/>
+                        <TableColumn fx:id="r3StaffCol"       text="Staff"         prefWidth="70"/>
+                        <TableColumn fx:id="r3LoansCol"       text="Active Loans"  prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+</VBox>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+        <?import javafx.scene.control.Label?>
+        <?import javafx.scene.layout.GridPane?>
+        <?import javafx.scene.layout.HBox?>
+        <?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.comp306.project.controller.DashboardHomeController"
+      spacing="22"
+      styleClass="content-root">
+
+<VBox spacing="4">
+    <Label text="Admin Dashboard" styleClass="section-title"/>
+    <Label text="System overview and live database statistics" styleClass="muted-label"/>
+</VBox>
+
+<GridPane hgap="18" vgap="18">
+    <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+        <Label text="Total Members"/>
+        <Label fx:id="totalMembersLabel" text="0" styleClass="card-value"/>
+    </VBox>
+
+    <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+        <Label text="Total Staff"/>
+        <Label fx:id="totalStaffLabel" text="0" styleClass="card-value"/>
+    </VBox>
+
+    <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+        <Label text="Total Books"/>
+        <Label fx:id="totalBooksLabel" text="0" styleClass="card-value"/>
+    </VBox>
+
+    <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+        <Label text="Active Loans"/>
+        <Label fx:id="activeLoansLabel" text="0" styleClass="card-value"/>
+    </VBox>
+
+    <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+        <Label text="Available Copies"/>
+        <Label fx:id="availableCopiesLabel" text="0" styleClass="card-value"/>
+    </VBox>
+
+    <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="1">
+        <Label text="Unpaid Fines"/>
+        <Label fx:id="unpaidFinesLabel" text="0" styleClass="card-value"/>
+    </VBox>
+
+    <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="2">
+        <Label text="Total Donations"/>
+        <Label fx:id="totalDonationsLabel" text="0" styleClass="card-value"/>
+    </VBox>
+
+    <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="2">
+        <Label text="Total Payments"/>
+        <Label fx:id="totalPaymentsLabel" text="R 0.00" styleClass="card-value"/>
+    </VBox>
+
+    <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="2">
+        <Label text="Outstanding Fines"/>
+        <Label fx:id="outstandingFineAmountLabel" text="R 0.00" styleClass="card-value"/>
+    </VBox>
+</GridPane>
+
+<VBox spacing="10" styleClass="panel">
+    <Label text="Recent Activity" styleClass="panel-title"/>
+    <Label fx:id="recentLoanLabel" text="Loading recent loan..." styleClass="muted-label"/>
+    <Label fx:id="recentReturnLabel" text="Loading recent return..." styleClass="muted-label"/>
+    <Label fx:id="recentDonationLabel" text="Loading recent donation..." styleClass="muted-label"/>
+</VBox>
+
+</VBox>
