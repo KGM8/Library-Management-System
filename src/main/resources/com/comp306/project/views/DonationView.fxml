@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.comp306.project.controller.DonationController"
+      spacing="20"
+      styleClass="content-root">
+
+    <HBox spacing="18" alignment="CENTER_LEFT">
+        <Label text="Donations" styleClass="section-title"/>
+        <TextField fx:id="donationSearchField"
+                   promptText="Search donor or donated resource..."
+                   styleClass="search-field"/>
+        <Button text="Search"
+                onAction="#searchDonations"
+                styleClass="secondary-btn"/>
+    </HBox>
+
+    <VBox spacing="12" styleClass="panel">
+        <Label text="Donation Records" styleClass="panel-title"/>
+
+        <TableView fx:id="donationTable" prefHeight="430" styleClass="data-table">
+            <columns>
+                <TableColumn fx:id="donationIdColumn" text="Donation ID" prefWidth="130"/>
+                <TableColumn fx:id="donorIdColumn" text="DonorID" prefWidth="140"/>
+                <TableColumn fx:id="donationTypeColumn" text="Donation Type" prefWidth="160"/>
+                <TableColumn fx:id="descriptionColumn" text="Description" prefWidth="320"/>
+                <TableColumn fx:id="donationDateColumn" text="Donation Date" prefWidth="160"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <HBox spacing="12">
+        <Button text="Record Donation" onAction="#recordDonation" styleClass="primary-btn"/>
+        <Button text="Modify" onAction="#modifyDonation" styleClass="secondary-btn"/>
+        <Button text="Delete" onAction="#deleteDonation" styleClass="danger-btn"/>
+    </HBox>
+</VBox>
